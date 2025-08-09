@@ -1,0 +1,146 @@
+import React from 'react';
+
+export default function Home() {
+  const handleContact = (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const body = `Name: ${form.name?.value || ''}\nEmail: ${form.email?.value || ''}\n\n${form.message?.value || ''}`;
+    window.location.href = `mailto:hello@aether-group.com?subject=${encodeURIComponent('Inquiry from Aether site')}&body=${encodeURIComponent(body)}`;
+  };
+  return (
+    <div className="min-h-screen bg-white text-gray-900">
+      {/* Header */}
+      <header className="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between border-b">
+        <h1 className="text-xl font-bold">Aether Group</h1>
+        <nav className="hidden md:flex gap-6 text-sm">
+          <a href="#reports" className="hover:underline">Reports</a>
+          <a href="#about" className="hover:underline">About</a>
+          <a href="#contact" className="hover:underline">Contact</a>
+        </nav>
+      </header>
+
+      {/* Hero Section */}
+      <section className="max-w-6xl mx-auto px-6 py-16 text-center">
+        <h2 className="text-4xl font-extrabold">Actionable Intelligence for a Changing World</h2>
+        <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
+          We deliver clear, concise, forward-looking insights so your business can make confident, future-proof decisions.
+        </p>
+        <div className="mt-6 flex justify-center gap-4">
+          <a href="#contact" className="bg-black text-white px-6 py-3 rounded-md font-semibold">Get Weekly Brief</a>
+          <a href="#contact" className="border px-6 py-3 rounded-md">Request a Custom Report</a>
+        </div>
+      </section>
+
+      {/* What We Do */}
+      <section id="reports" className="max-w-6xl mx-auto px-6 py-16">
+        <h3 className="text-2xl font-bold mb-4">What We Do</h3>
+        <div className="grid md:grid-cols-2 gap-8">
+          <div>
+            <h4 className="font-semibold">Weekly Future Briefs</h4>
+            <p className="text-gray-600 mt-2">Curated insights on emerging markets, tech, and risk trends.</p>
+          </div>
+          <div>
+            <h4 className="font-semibold">Deep-Dive Reports</h4>
+            <p className="text-gray-600 mt-2">15–30 page actionable forecasts for your sector.</p>
+          </div>
+          <div>
+            <h4 className="font-semibold">Custom Intelligence</h4>
+            <p className="text-gray-600 mt-2">Tailored research for your market or project.</p>
+          </div>
+          <div>
+            <h4 className="font-semibold">Strategic Advisory</h4>
+            <p className="text-gray-600 mt-2">Ongoing monitoring and executive briefings.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Example Report */}
+      <section className="bg-gray-50 py-16">
+        <div className="max-w-6xl mx-auto px-6">
+          <h3 className="text-2xl font-bold mb-4">Example Report</h3>
+          <div className="bg-white border rounded-lg p-6">
+            <h4 className="font-semibold">The Next Decade of Drone Countermeasures</h4>
+            <ul className="list-disc pl-5 mt-2 text-gray-600">
+              <li>Market projected to reach $X billion by 2030</li>
+              <li>3 major tech breakthroughs on the horizon</li>
+              <li>5 biggest risks for investors & operators</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section className="max-w-6xl mx-auto px-6 py-16">
+        <h3 className="text-2xl font-bold mb-4">Pricing</h3>
+        <div className="grid md:grid-cols-3 gap-8 text-center">
+          <div className="border rounded-lg p-6">
+            <h4 className="font-semibold">Free Weekly Brief</h4>
+            <p className="mt-2 text-lg font-bold">$0</p>
+          </div>
+          <div className="border rounded-lg p-6">
+            <h4 className="font-semibold">Pro Access</h4>
+            <p className="mt-2 text-lg font-bold">$99/mo</p>
+          </div>
+          <div className="border rounded-lg p-6">
+            <h4 className="font-semibold">Custom Reports</h4>
+            <p className="mt-2 text-lg font-bold">From $2,000</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Subscribe */}
+      <section id="subscribe" className="bg-gray-50 py-16">
+        <div className="max-w-3xl mx-auto px-6">
+          <h3 className="text-2xl font-bold mb-4">Subscribe to the Weekly Future Brief</h3>
+          <p className="text-gray-600 mb-6">Pick your platform. Replace the placeholders below with your Beehiiv publication ID or Substack subdomain. Until then, both post to mailto as a fallback.</p>
+
+          {/* BEEHIIV EMBED — replace YOUR_BEEHIIV_PUBLICATION_ID before going live */}
+          <form
+            className="grid gap-3 md:grid-cols-[1fr_auto]"
+            action="https://embeds.beehiiv.com/v2/subscribe"
+            method="post"
+            target="_blank"
+            onSubmit={(e)=>{ if(!e.target.publication_id.value || e.target.publication_id.value==='YOUR_BEEHIIV_PUBLICATION_ID'){ e.preventDefault(); const email=e.target.email.value; window.location.href=`mailto:hello@aether-group.com?subject=${encodeURIComponent('Subscribe: Weekly Future Brief')}&body=${encodeURIComponent('Email: '+email)}`; } }}
+          >
+            <input type="hidden" name="publication_id" value="YOUR_BEEHIIV_PUBLICATION_ID" />
+            <input type="email" name="email" required placeholder="you@company.com" className="p-3 border rounded"/>
+            <button type="submit" className="px-5 py-3 bg-black text-white rounded">Subscribe (Beehiiv)</button>
+          </form>
+
+          <div className="my-6 text-center text-sm text-gray-500">— or —</div>
+
+          {/* SUBSTACK — replace your-substack with your subdomain (e.g., aetherintel) */}
+          <form
+            className="grid gap-3 md:grid-cols-[1fr_auto]"
+            action="https://your-substack.substack.com/subscribe"
+            method="post"
+            target="_blank"
+            onSubmit={(e)=>{ const url=e.currentTarget.action; if(url.includes('your-substack')){ e.preventDefault(); const email=e.target.email.value; window.location.href=`mailto:hello@aether-group.com?subject=${encodeURIComponent('Subscribe: Weekly Future Brief')}&body=${encodeURIComponent('Email: '+email)}`; } }}
+          >
+            <input type="email" name="email" required placeholder="you@company.com" className="p-3 border rounded"/>
+            <button type="submit" className="px-5 py-3 border rounded">Subscribe (Substack)</button>
+          </form>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="bg-white py-16">
+        <div className="max-w-3xl mx-auto px-6">
+          <h3 className="text-2xl font-bold mb-4">Contact Us</h3>
+          <form className="grid gap-4" onSubmit={handleContact}>
+            <input name="name" type="text" placeholder="Your Name" className="p-3 border rounded" required />
+            <input name="email" type="email" placeholder="Email" className="p-3 border rounded" required />
+            <textarea name="message" placeholder="Tell us about your needs" className="p-3 border rounded" rows="5" required></textarea>
+            <button type="submit" className="bg-black text-white px-6 py-3 rounded-md">Send Message</button>
+          </form>
+          <p className="text-sm text-gray-500 mt-3">Prefer email? <a className="underline" href="mailto:hello@aether-group.com">hello@aether-group.com</a></p>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t py-8 text-center text-sm text-gray-600">
+        © {new Date().getFullYear()} Aether Group — hello@aether-group.com
+      </footer>
+    </div>
+  );
+}
